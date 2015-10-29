@@ -12,7 +12,7 @@ Inside that app, let's click on *Add Service*. A service on Launchpad exposes a 
 
 ## 3. Connect to API
 
-In order to connect your code to Launchpad's services, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This will provide a secure and reliable way to send/receive requests to/from Launchpad.
+In order to send/receive requests to/from Launchpad, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This will provide a secure and reliable communication channel.
 
 ```html
 <script src="https://cdn.rawgit.com/launchpad-project/api.js/master/build/globals/api-min.js"></script>
