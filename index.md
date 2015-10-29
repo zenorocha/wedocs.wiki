@@ -12,7 +12,7 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 1. Once you have an account, go to [Dashboard](http://liferay.io/dashboard/apps) and click *Create App* and enter a name and URL for your app. 
 
-2. click *Manage App* on the app you just created to edit it.
+2. Click *Manage App* on the app you just created to edit it.
 
 3. Select *Add Service*, and enter a name and URL to create your service. The service acts as a  container, which exposes your RESTful APIs.
 
