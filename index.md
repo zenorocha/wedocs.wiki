@@ -54,5 +54,5 @@ Calling `body()` on the returned callback will give you access to a JSON object.
 
 ## 5. What's Next?
 
-* Read "Building an API"
-* Read "Understanding Data"
+* Read the ["Building APIs"](http://liferay.io/docs/building-apis.html) guide
+* Read the ["Understanding Data"](http://liferay.io/docs/understand-data.html) guide
