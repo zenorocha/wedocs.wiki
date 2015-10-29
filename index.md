@@ -10,9 +10,9 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 ## 2. Create an API
 
-Once you have an account, go to [Dashboard](http://liferay.io/dashboard/apps) and click *Create App*. Inside this app, look for *Add Service*. A service is a container which exposes your RESTful APIs.
+Once you have an account, go to [Dashboard](http://liferay.io/dashboard/apps) and click *Create App* and enter a name and URL for your app. Next, click *Manage App* and select *Add Service* to create your service. A service is a container which exposes your RESTful APIs.
 
-On the *API Builder*, select *GET* and *POST* in the *Method* section. This means you'll be able to read and write on this URL.
+In the *API Builder*, select *GET* and *POST* in the *Method* section. This means you'll be able to read and write on this URL.
 
 In the *Endpoint* field, type `@/items/*`. The `@` symbol enables data in your path, `items` is just the collection name, and the `*` symbol indicates that any kind of data can be sent.
 
