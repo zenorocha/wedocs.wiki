@@ -25,16 +25,16 @@ The handler is a very important part of understanding how to extend Launchpad.
 This feature allows you to receive a request and process it. Currently, you can only write a handler using JavaScript, and they can be synchronous or asynchronous.
 
 ```js
-function handler(response) {
-   // Asynchronous handler
-   response.end('Hello!');
+function handler() {
+   // Synchronous
+   return 'Hello!';
 }
 ```
 
 ```js
-function handler() {
-   // Synchronous handler
-   return 'Hello!';
+function handler(response) {
+   // Asynchronous
+   response.end('Hello!');
 }
 ```
 
