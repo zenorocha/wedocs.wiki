@@ -12,7 +12,7 @@ By using the *API Builder*, you'll define a database to store and sync data. Sel
 
 In the *Endpoint* field, type `@/*`. The `@` symbol enables data in your path and the `*` symbol indicates that any kind of data can be sent.
 
-## 3. Connect to API
+## 3. Connect to your API
 
 In order to send and receive requests to and from Launchpad, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This library provides a secure and reliable communication channel with Launchpad.
 
