@@ -10,13 +10,13 @@ Inside that app, let's click on *Add Service*. A service on Launchpad exposes a 
 
 ## 3. Read & Write Data
 
-First, we need to include Launchpad's API Client for JavaScript. This will provide a secure and reliable way to send/receive requests to/from Launchpad.
+First, you need to include [Launchpad's API Client for JavaScript](https://github.com/launchpad-project/api.js). This will provide a secure and reliable way to send/receive requests to/from Launchpad.
 
 ```html
 <script src="https://cdn.rawgit.com/launchpad-project/api.js/master/build/globals/api-min.js"></script>
 ```
 
-Once we have a reference to our database, we can send any valid JSON object using `post()`.
+Once you have a reference to our database, you can send any valid JSON object using `post()`.
 
 ```js
 Launchpad
@@ -30,7 +30,7 @@ Launchpad
   });
 ```
 
-To read data from our database, we can use `get()` with no arguments.
+To read data from our database, you can use `get()` with no arguments.
 
 ```
 Launchpad
