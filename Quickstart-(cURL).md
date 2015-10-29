@@ -12,13 +12,6 @@ On this example, you'll define a database to store and sync data using the *API 
 
 In the *Endpoint* field, type `@/*`. The `@` symbol enables data in your path and the `*` symbol indicates that any kind of data can be sent.
 
-## 3. Connect to your API
-
-In order to send and receive requests to and from Launchpad, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This library provides a secure and reliable communication channel with Launchpad.
-
-```html
-<script src="https://cdn.rawgit.com/launchpad-project/api.js/master/build/globals/api-min.js"></script>
-```
 ## 3. Read & Write Data
 
 Now, you can send data to Launchpad via URL encode or JSON object.
@@ -29,7 +22,7 @@ curl -X "POST" "http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/" \
      --data-urlencode "year=1977"
 ```
 
-To read data from your database, is as simple as getting a URL.
+To read data from your database, simply request a URL.
 
 ```bash
 curl -X "GET" "http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/"
