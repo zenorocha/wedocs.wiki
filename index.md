@@ -1,6 +1,6 @@
 # Quickstart
 
-Let's start from zero and build a RESTful API that stores and syncs data.
+Let's start from zero and build a RESTful API that stores and sync data.
 
 ## 1. Request invitation
 
