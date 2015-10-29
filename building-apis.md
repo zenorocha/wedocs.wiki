@@ -62,6 +62,12 @@ To access a collection resource, you can specify the resource ID on the URL: `/c
 
 ## 4. Body
 
+The body is a descriptor, similar to a parameter descriptor, with the exception of the `value` field, which can be used to describe and validate the request body. It can be useful when the body is not a form URL encoded, multipart form, or a JSON object, making it impossible to validate it with the `parameters` field. One example is to validate body data in a API, using the following validator:
+
+```
+$body.startsWith($config.bodyPrefix)
+```
+
 ## 5. Handler
 
 The handler is a very important part of understanding how to extend Launchpad.
