@@ -14,6 +14,50 @@ A HTTP method works as a filter for requests that will be routed to this API def
 
 ## 2. Endpoint
 
+You can also create URLs with patterns to match the request URL:
+
+```
+/sum/:first/:second"
+```
+
+The path configuration also supports regular expressions:
+
+```
+/sum/:first(\\d+)/:second(\\d+)"
+```
+
+The example above will match any request with two numbers after `sum`. For instance it will match `/sum/123/456`, but not requests like `/sum/text` or `/sum/123/word`. The regular expression patterns allow you to filter the URLs, and name the extracted URL segment for future reference. 
+
+You can also match the prefix of the request, using the wildcard:
+
+```
+/api/*
+```
+
+The example above will match paths like `/api`, `/api/foo`, and so on.
+
+Notice the path from two different APIs may overlap, or even be identical. In this case, your service will match the first API, in the order they're described in your `api.json`, and if this one doesn't handle the request, or explicitly calls `next` inside the handler, then it will match and execute the second one.
+
+##### Data Paths
+
+A path can also be mounted as a RESTful database. In order to properly represent a data path, we need to know which collection the path references. The magic `@` symbol indicates that the collection name follows. So remember, to enable data in your path, you just need to use the magic token `@`, followed by your collection name:
+
+```
+@/collectionName/*
+```
+
+The configuration above creates a path `/collectionName` that represents the collection called `collectionName`. If you need to specify a base path for the data path, place it before the magic `@`:
+
+```js
+[
+  {
+    "path": "/basePath/@/collectionName/*"
+  }
+]
+```
+
+To access a collection resource, you can specify the resource ID on the URL: `/collectionName/:id`.
+
 ## 3. Parameters
 
 ## 4. Body
