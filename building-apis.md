@@ -20,4 +20,31 @@ A HTTP method works as a filter for requests that will be routed to this API def
 
 ## 5. Handler
 
+The handler is a very important part of understanding how to extend Launchpad.
+
+This feature allows you to receive a request and process it. Currently, you can only write a handler using JavaScript, and they can be synchronous or asynchronous.
+
+```js
+function handler(response) {
+   // This is an asynchronous handler in JavaScript.
+   response.end('Hello!');
+}
+```
+
+```js
+function handler() {
+   // This is a synchronous handler in JavaScript.
+   return 'Hello!';
+}
+```
+
+Imagine the handlers as route interceptors. When you have a path with a handler, it stops there. You can force it to continue the route matching by calling `request.next()`:
+
+```js
+function handler(request) {
+  // Call the next matching route.
+  request.next();
+}
+```
+
 ## 6. Authentication
