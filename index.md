@@ -1,3 +1,7 @@
+# Quickstart
+
+Let's start from zero and build a RESTful API that stores and sync data.
+
 ## 1. Request invitation
 
 The first thing you need to do to get started with Launchpad is to [request an invite](http://liferay.io/#invitation).
@@ -19,7 +23,7 @@ In order to send and receive requests to and from Launchpad, you need to include
 ```html
 <script src="https://cdn.rawgit.com/launchpad-project/api.js/master/build/globals/api-min.js"></script>
 ```
-## 3. Read & Write Data
+## 4. Read & Write Data
 
 Now, you can send any valid JSON object to Launchpad using `post()`.
 
@@ -48,6 +52,7 @@ Launchpad
 
 Calling `body()` on the response will give you access to a JSON object.
 
-## 4. What's Next?
+## 5. What's Next?
 
-* Read the Development Guide
+* Read "Building an API"
+* Read "Understanding Data"
