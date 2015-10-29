@@ -76,15 +76,13 @@ This feature allows you to receive a request and process it. Currently, you can 
 
 ```js
 function handler() {
-   // Synchronous
-   return 'Hello!';
+   return 'Hello!'; // Synchronous
 }
 ```
 
 ```js
 function handler(response) {
-   // Asynchronous
-   response.end('Hello!');
+   response.end('Hello!'); // Asynchronous
 }
 ```
 
