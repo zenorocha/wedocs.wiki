@@ -21,7 +21,7 @@ Once you have a reference to our database, you can send any valid JSON object us
 
 ```js
 Launchpad
-  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>')
+  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/')
   .post({
     "title": "Star Wars",
     "year": 1977
@@ -35,7 +35,7 @@ To read data from our database, you can use `get()` with no arguments.
 
 ```js
 Launchpad
-  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>')
+  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/')
   .get()
   .then(function(response) {
     console.log(response.body());
