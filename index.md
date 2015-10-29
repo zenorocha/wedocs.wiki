@@ -14,7 +14,7 @@ Once you have an account, go to [Dashboard](http://liferay.io/dashboard/apps) an
 
 On the *API Builder*, select *GET* and *POST* in the *Method* section. This means you'll be able to read and write on this URL.
 
-In the *Endpoint* field, type `@/data/*`. The `@` symbol enables data in your path and the `*` symbol indicates that any kind of data can be sent.
+In the *Endpoint* field, type `@/items/*`. The `@` symbol enables data in your path, `items` is just the collection name, and the `*` symbol indicates that any kind of data can be sent.
 
 ## 3. Connect to your API
 
@@ -29,7 +29,7 @@ Now, you can send any valid JSON object to Launchpad using `post()`.
 
 ```js
 Launchpad
-  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/')
+  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/items')
   .post({
     "title": "Star Wars IV",
     "year": 1977
@@ -43,7 +43,7 @@ To read data from your database, you can use `get()` with no arguments.
 
 ```js
 Launchpad
-  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/')
+  .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>/items')
   .get()
   .then(function(response) {
     console.log(response.body());
