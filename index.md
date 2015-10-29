@@ -16,9 +16,11 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 3. Select *Add Service*, and enter a name and URL to create your service. The service acts as a  container, which exposes your RESTful APIs.
 
-4. Switch to the *API Builder*, and select *GET* and *POST* in the *Method* section. These methods allow you to read and write on this URL.
+4. Switch to the *API Builder*, make sure the *Data* switcher is turned on.
 
-5. In the *Endpoint* field, type `@/items/*`. The `@` symbol enables data in your path, `items` is just the collection name, and the `*` symbol indicates that any kind of data can be sent.
+5. Also make sure that *GET* and *POST* are selected in the *Method* section. These methods allow you to read and write on this URL.
+
+5. In the *Endpoint* field, type `/items/*`. The `*` symbol indicates that any kind of data can be sent.
 
 ## 3. Connect to your API
 
