@@ -98,3 +98,7 @@ function handler(request) {
 ```
 
 ## 6. Authentication
+
+## 7. What's Next?
+
+* Read the ["Understanding Data"](http://liferay.io/docs/understand-data.html) guide
