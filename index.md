@@ -50,7 +50,7 @@ Launchpad
   });
 ```
 
-Calling `body()` on the response will give you access to a JSON object.
+Calling `body()` on the returned callback will give you access to a JSON object.
 
 ## 5. What's Next?
 
