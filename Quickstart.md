@@ -8,13 +8,14 @@ Now that you have an account, go to [Dashboard](http://liferay.io/dashboard/apps
 
 Inside that app, let's click on *Add Service*. A service on Launchpad exposes a REST interface.
 
-## 3. Read & Write Data
+## 3. Connect to API
 
-First, you need to include [Launchpad's API Client for JavaScript](https://github.com/launchpad-project/api.js). This will provide a secure and reliable way to send/receive requests to/from Launchpad.
+In order to connect your code to Launchpad's services, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This will provide a secure and reliable way to send/receive requests to/from Launchpad.
 
 ```html
 <script src="https://cdn.rawgit.com/launchpad-project/api.js/master/build/globals/api-min.js"></script>
 ```
+## 3. Read & Write Data
 
 Once you have a reference to our database, you can send any valid JSON object using `post()`.
 
@@ -32,7 +33,7 @@ Launchpad
 
 To read data from our database, you can use `get()` with no arguments.
 
-```
+```js
 Launchpad
   .url('http://liferay.io/<YOUR-APP>/<YOUR-SERVICE>')
   .get()
