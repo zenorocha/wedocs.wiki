@@ -1,12 +1,12 @@
 # Quickstart
 
-Let's start from zero and build a RESTful API that stores and sync data.
+Let's start from zero and build a RESTful API that stores and syncs data.
 
 ## 1. Request invitation
 
-The first thing you need to do to get started with Launchpad is to [request an invite](http://liferay.io/#invitation).
+The first thing you need to do to get started with Launchpad is to [request an invitation](http://liferay.io/#invitation).
 
-At this moment, Launchpad is only available to a restricted group of developers, but don't worry we're sending invitations on a daily basis.
+At this moment, Launchpad is only available to a restricted group of developers, but don't worry we're sending invites on a daily basis.
 
 ## 2. Create an API
 
