@@ -16,7 +16,7 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 3. Select *Add Service*, and enter a name and URL to create your service. The service acts as a  container, which exposes your RESTful APIs.
 
-4. Switch to the *API Builder*, make sure the *Data* switcher is turned on.
+4. Switch to the *API Builder*, and make sure the *Data* switcher is turned on.
 
 5. Also check that *GET* and *POST* are selected in the *Method* section. These methods allow you to read and write on this URL.
 
