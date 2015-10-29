@@ -97,6 +97,14 @@ function handler(request) {
 
 ## 6. Authentication
 
+The `auth` is an object that describes all criteria an authenticated user needs to meet in order to access this path. If the authorization of the request fails, the service may redirect the request to a registered login page (see [Authentication Configuration](http://liferay.io/learn/authentication.html#authentication-configuration) to know how to setup a login page for your app), or respond with `404 Not Found` to avoid giving the unauthorized user any information about your service.
+
+The `permissions` field list all permissions a user must have to be authorized. The permissions can be configured from the user permissions, or from any role that has this permission (see [Authentication Configuration](http://liferay.io/learn/authentication.html#authentication-configuration) to know how to define the roles' permissions for your app).
+
+The `roles` field list all roles a user must have to be authorized. Note that even if the user has all permissions that defined a role in your app, he will not be granted access to this API if he doesn't have the role itself. For example, if you configure your app so the role `admin` has permissions `["read", "write"]`, a user will not be able to access your API without the role `admin`, even if he has both permissions separately.
+
+The `validator` field enables you to describe any JavaScript expression to authorize the request. You can access any request data available in the scripting environment (see more about this below with API parameters).
+
 ## 7. What's Next?
 
 * Read the ["Understanding Data"](http://liferay.io/docs/understand-data.html) guide
