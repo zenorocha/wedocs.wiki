@@ -6,9 +6,9 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 ## 2. Create an API
 
-Once o that you have an account, go to [Dashboard](http://liferay.io/dashboard/apps) and click *Create App*. Type a name and URL to identify it.
+Once you have an account, go to [Dashboard](http://liferay.io/dashboard/apps) and click *Create App*. Type a name and URL to identify it.
 
-Inside that app, let's click on *Add Service*. A service on Launchpad exposes a REST interface.
+Inside that app, look for *Add Service*. A service on Launchpad exposes a REST interface. 
 
 ## 3. Connect to API
 
@@ -45,3 +45,7 @@ Launchpad
 ```
 
 Calling `body()` on the response will give you access to a JSON object.
+
+## 4. What's Next?
+
+* Read the Development Guide
