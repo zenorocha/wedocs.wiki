@@ -22,7 +22,7 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 ## 3. Connect to your API
 
-In order to send and receive requests to and from Launchpad, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This library provides a secure and reliable communication channel with Launchpad.
+In order to send and receive requests to and from Launchpad, you need to include the [API Client for JavaScript](https://github.com/launchpad-project/api.js). This library provides a secure and reliable communication channel with Launchpad. Or if you prefer, you can use the CDN below:
 
 ```html
 <script src="https://cdn.rawgit.com/launchpad-project/api.js/master/build/globals/api-min.js"></script>
