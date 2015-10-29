@@ -26,14 +26,14 @@ This feature allows you to receive a request and process it. Currently, you can 
 
 ```js
 function handler(response) {
-   // This is an asynchronous handler in JavaScript.
+   // Asynchronous handler
    response.end('Hello!');
 }
 ```
 
 ```js
 function handler() {
-   // This is a synchronous handler in JavaScript.
+   // Synchronous handler
    return 'Hello!';
 }
 ```
