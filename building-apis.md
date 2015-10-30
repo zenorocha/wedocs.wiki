@@ -4,7 +4,7 @@ In Launchpad you can create apps, each composed of one or more services. A servi
 
 ## 1. Method
 
-A HTTP method works as a filter for requests that will be routed to this API definition. By default, only `GET` is mapped to an API, but you can change it to any subset you need. Launchpad currently supports the following HTTP methods:
+A *Method* works as a filter for requests that will be routed to this API definition. By default, all HTTP requests are mapped to an API, but you can change it to any subset you need. Launchpad currently supports the following HTTP methods:
 
 * `GET`
 * `POST`
@@ -14,7 +14,7 @@ A HTTP method works as a filter for requests that will be routed to this API def
 
 ## 2. Endpoint
 
-An endpoint is the path used to access your API. There are many different combinations that you can use, which makes it really flexible and powerful.
+An *Endpoint* is the path used to access your API. There are many different combinations that you can use, which makes it really flexible and powerful.
 
 1) By using the wildcard symbol `*`, you can match any request:
 
@@ -50,7 +50,7 @@ The example above will match any request with two numbers after `sum`. For insta
 
 ## 3. Parameters
 
-This can be used to describe any parameter a request may receive. Parameters are loaded from:
+*Parameters* can be used to describe any parameter a request may receive. They are loaded from:
 
 + URL Query
 + Form URL Encoded
@@ -67,15 +67,17 @@ The *Validator* is a JavaScript expression that will be executed if a value is p
 
 ## 4. Body
 
-The body is a descriptor, similar to a parameter descriptor, with the exception of the `value` field, which can be used to describe and validate the request body. It can be useful when the body is not a form URL encoded, multipart form, or a JSON object, making it impossible to validate it with the `parameters` field. One example is to validate body data in a API, using the following validator:
+The body is a descriptor, similar to a parameter descriptor, with the exception of the *Value* field, which can be used to describe and validate the request body. It can be useful when the body is not a form URL encoded, multipart form, or a JSON object, making it impossible to validate it with the `parameters` field. One example is to validate body data in a API, using the following validator:
 
 ```
 $body.startsWith($config.bodyPrefix)
 ```
 
+You can read more about it in the [Validator section](#7-validator).
+
 ## 5. Handler
 
-The handler is a very important part of understanding how to extend Launchpad.
+A *Handler* is a very important part of understanding how to extend Launchpad.
 
 This feature allows you to receive a request and process it. Currently, you can only write a handler using JavaScript, and they can be synchronous or asynchronous.
 
@@ -105,7 +107,7 @@ The *Validator* field enables you to describe any JavaScript expression to autho
 
 ## 7. Validator
 
-The validator script will be executed in an environment where several request and server data will be available. In this environment, there are several global variables available to you that can be used to validate the request parameter, body, or even to authorize the request. 
+The *Validator* script will be executed in an environment where several request and server data will be available. In this environment, there are several global variables available to you that can be used to validate the request parameter, body, or even to authorize the request. 
 
 The global variables are:
 
