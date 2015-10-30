@@ -1,6 +1,6 @@
 # Building APIs
 
-In Launchpad you can create apps, each composed of one or more services. A service exposes a REST interface that can be described by the service's API. We provide easy and powerful ways for you to describe and configure your APIs, so you can do more with less code.
+In Launchpad you can create apps, each composed of one or more services. A service exposes a REST interface that can be defined on an API. We provide easy and powerful ways for you to describe and configure your APIs, so you can do more with less code.
 
 ## 1. Method
 
@@ -14,33 +14,23 @@ A HTTP method works as a filter for requests that will be routed to this API def
 
 ## 2. Endpoint
 
-You can also create URLs with patterns to match the request URL:
+An endpoint is the path used by your service router to define which requests will be affected by this API definition. For example, a service named `myService`, in an app called `myApp`, would have the following base URL:
 
 ```
-/sum/:first/:second"
+http://liferay.io/myApp/myService
 ```
 
-The path configuration also supports regular expressions:
+There are many different combinations that you can do.
+
+You can match the prefix of the request, using the wildcard:
 
 ```
-/sum/:first(\\d+)/:second(\\d+)"
-```
-
-The example above will match any request with two numbers after `sum`. For instance it will match `/sum/123/456`, but not requests like `/sum/text` or `/sum/123/word`. The regular expression patterns allow you to filter the URLs, and name the extracted URL segment for future reference. 
-
-You can also match the prefix of the request, using the wildcard:
-
-```
-/api/*
+/*
 ```
 
 The example above will match paths like `/api`, `/api/foo`, and so on.
 
-Notice the path from two different APIs may overlap, or even be identical. In this case, your service will match the first API, in the order they're described in your `api.json`, and if this one doesn't handle the request, or explicitly calls `next` inside the handler, then it will match and execute the second one.
-
-##### Data Paths
-
-A path can also be mounted as a RESTful database. In order to properly represent a data path, we need to know which collection the path references. The magic `@` symbol indicates that the collection name follows. So remember, to enable data in your path, you just need to use the magic token `@`, followed by your collection name:
+An endpoint can also be mounted as a RESTful database. In order to properly represent a data path, we need to know which collection the path references. The *Data* switcher indicates that the collection name follows. So remember, to enable data in your path, you just need to use the magic token `@`, followed by your collection name:
 
 ```
 @/collectionName/*
@@ -57,6 +47,22 @@ The configuration above creates a path `/collectionName` that represents the col
 ```
 
 To access a collection resource, you can specify the resource ID on the URL: `/collectionName/:id`.
+
+You can create URLs with parameters to match the request URL:
+
+```
+/sum/:first/:second"
+```
+
+The endpoint configuration also supports regular expressions:
+
+```
+/sum/:first(\\d+)/:second(\\d+)"
+```
+
+The example above will match any request with two numbers after `sum`. For instance it will match `/sum/123/456`, but not requests like `/sum/text` or `/sum/123/word`. The regular expression patterns allow you to filter the URLs, and name the extracted URL segment for future reference. 
+
+> Notice the endpoint from two different APIs may overlap, or even be identical. In this case, your service will match the first API, in the order they were created, and if this one doesn't handle the request, or explicitly calls `next` inside the handler, then it will match and execute the second one.
 
 ## 3. Parameters
 
