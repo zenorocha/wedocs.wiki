@@ -63,7 +63,7 @@ The *Required* flag indicates the parameter must be present in the request.
 
 The *Value* field defines a value that will be injected in the received request (note that this is not a _default_ value. This value will always be injected, and will be accumulated to existing values in the request). If a request fails to comply to any of these specifications, a `400 Bad Request` will be returned with all errors for all parameters.
 
-The *Validator* is a JavaScript expression that will be executed if a value is passed for this parameter. Note that the validator must return `true` for the request to be accepted.
+The *Validator* is a JavaScript expression that will be executed if a value is passed for this parameter. You can read more about it in the [Validator section](#7-validator).
 
 ## 4. Body
 
@@ -101,7 +101,7 @@ function handler(request) {
 
 ## 6. Authentication
 
-The validator field enables you to describe any JavaScript expression to authorize the request. You can read more about it in the [*Validator* section]().
+The *Validator* field enables you to describe any JavaScript expression to authorize the request. You can read more about it in the [Validator section](#7-validator).
 
 ## 7. Validator
 
@@ -116,6 +116,8 @@ The global variables are:
 + `$values`: the parsed request params, as they are used for parameter validation. All query and form parameters will be parsed to JSON values.
 + `$body`: the parsed request body.
 + `$data`: the data view for this request, if a data path is mounted in the API path, and the request path represents a key to access any data resource (collection, document or inner field from a document). It will be `null` otherwise.
+
+> Note that the validator must return `true` for the request to be accepted.
 
 ## 7. What's Next?
 
