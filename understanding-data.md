@@ -487,3 +487,7 @@ Launchpad.url('http://liferay.io/app/service/places')
 ```
 
 Now every time the storage detects changes that affects the query you're watching, you will receive a `changes` notification with the response body you'd receive if you had done an HTTP GET instead. Furthermore, every time this change leads to an HTTP error response, you'll receive the error object in a `fail` notification on the client.
+
+## 5. What's next?
+
+Well, it's time to create your amazing app! We're really excited to see what you're going to build next. And remember, there are many features coming. Stay tuned!
