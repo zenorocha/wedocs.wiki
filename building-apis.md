@@ -16,7 +16,7 @@ A HTTP method works as a filter for requests that will be routed to this API def
 
 An endpoint is the path used to access your API. There are many different combinations that you can use, which makes it really flexible and powerful.
 
-1. Using the wildcard symbol `*`, you can match any request after:
+1. By using the wildcard symbol `*`, you can match any request:
 
 ```
 /*
@@ -24,33 +24,21 @@ An endpoint is the path used to access your API. There are many different combin
 
 The example above will match paths like `/abc`, `/abc/def`, and so on.
 
-2. 
-
-An endpoint can also be mounted as a RESTful database. In order to properly represent a data path, we need to know which collection the path references. The *Data* switcher indicates that the collection name follows. So remember, to enable data in your path, you just need to use the magic token `@`, followed by your collection name:
+2. An endpoint can also be mounted as a RESTful database. To enable data in your path, make sure the *Data* switcher is turned on. In order to properly represent a data path, we need to know which collection the path references.
 
 ```
-@/collectionName/*
-```
-
-The configuration above creates a path `/collectionName` that represents the collection called `collectionName`. If you need to specify a base path for the data path, place it before the magic `@`:
-
-```js
-[
-  {
-    "path": "/basePath/@/collectionName/*"
-  }
-]
+/collectionName/*
 ```
 
 To access a collection resource, you can specify the resource ID on the URL: `/collectionName/:id`.
 
-You can create URLs with parameters to match the request URL:
+3. You can create URLs with parameters to match the request URL:
 
 ```
 /sum/:first/:second"
 ```
 
-The endpoint configuration also supports regular expressions:
+4. The endpoint configuration also supports regular expressions:
 
 ```
 /sum/:first(\\d+)/:second(\\d+)"
