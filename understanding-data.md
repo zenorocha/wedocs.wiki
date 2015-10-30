@@ -4,7 +4,7 @@ Launchpad provides a JSON document store with search and realtime capabilities.
 
 Read and write operations are translated into a RESTful API. The Launchpad client also helps you to easily create complex queries in Java, JavaScript, or Swift, and search your data in realtime. Yes, you can listen for query in realtime, with no need of extra server-side code.
 
-## Write Data
+## 1. Write
 
 Writing new data is as simple as posting in a URL. The following example post data for a movie:
 
@@ -87,7 +87,7 @@ Launchpad.url('http://liferay.io/app/service/movies').delete();
 
 For a detailed description of write operations, such as how to push and delete elements in a list, batch creation of documents in a collection, and more, see the section [Data Operations](http://liferay.io/learn/data-operations.html).
 
-## Read Data
+## 2. Read
 
 Reading data from our storage is also as simple as getting a URL resource:
 
@@ -197,7 +197,7 @@ Notice that filtering by the year we only get episodes I, II, III and VII. Apply
 We support all basic SQL-like operators (`=`, `!=`, `>`, `>=`, `<`, `<=`, `~`), as well as `any` and `none` to filter elements in a list. We also give support for search operators, which we will see in more details in the section [Search Data](#search-data). For a full list of supported filters and query parameters, see [Data Operations](http://liferay.io/learn/data-operations.html).
 
 
-## Search Data
+## 3. Search
 
 Well, we did some great stuff with basic http methods, like create, update, and delete JSON documents. We also learned how to retrieve documents with filter, sort, and pagination. What if we need to do more powerful queries with our documents? Well, in Launchpad you can do a text search, handle user misspellings, show the number of documents by category with your data, and much more.
 
@@ -483,11 +483,9 @@ Our result is the following matches:
 
 Now we can plug a map to our app, and let users see and filter places, with just a few lines of code.
 
-## Watch Data Changes
+## Watch
 
 Well, we presented a lot of features for data filtering and search. You may be wondering where the realtime aspect is in all of this. Well, it's throughout the features we just presented to you. To access our data in realtime, all we need to do is change the Launchpad API method we use to the `watch` method:
-
-JavaScript
 
 ```js
 Launchpad.url('http://liferay.io/app/service/places')
