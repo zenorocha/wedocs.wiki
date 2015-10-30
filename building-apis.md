@@ -14,21 +14,17 @@ A HTTP method works as a filter for requests that will be routed to this API def
 
 ## 2. Endpoint
 
-An endpoint is the path used by your service router to define which requests will be affected by this API definition. For example, a service named `myService`, in an app called `myApp`, would have the following base URL:
+An endpoint is the path used to access your API. There are many different combinations that you can use, which makes it really flexible and powerful.
 
-```
-http://liferay.io/myApp/myService
-```
-
-There are many different combinations that you can do.
-
-You can match the prefix of the request, using the wildcard:
+1. Using the wildcard symbol `*`, you can match any request after:
 
 ```
 /*
 ```
 
-The example above will match paths like `/api`, `/api/foo`, and so on.
+The example above will match paths like `/abc`, `/abc/def`, and so on.
+
+2. 
 
 An endpoint can also be mounted as a RESTful database. In order to properly represent a data path, we need to know which collection the path references. The *Data* switcher indicates that the collection name follows. So remember, to enable data in your path, you just need to use the magic token `@`, followed by your collection name:
 
