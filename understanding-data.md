@@ -80,8 +80,6 @@ Launchpad.url('http://liferay.io/app/service/movies/star_wars_v').delete();
 Launchpad.url('http://liferay.io/app/service/movies').delete();
 ```
 
-For a detailed description of write operations, such as how to push and delete elements in a list, batch creation of documents in a collection, and more, see the section [Data Operations](http://liferay.io/learn/data-operations.html).
-
 ## 2. Read
 
 Reading data from our storage takes only 3 lines of code.
@@ -189,7 +187,7 @@ Notice that filtering by the year we only get episodes I, II, III and VII. Apply
 ]
 ```
 
-We support all basic SQL-like operators (`=`, `!=`, `>`, `>=`, `<`, `<=`, `~`), as well as `any` and `none` to filter elements in a list. We also give support for search operators, which we will see in more details in the section [Search Data](#search-data). For a full list of supported filters and query parameters, see [Data Operations](http://liferay.io/learn/data-operations.html).
+We support all basic SQL-like operators (`=`, `!=`, `>`, `>=`, `<`, `<=`, `~`), as well as `any` and `none` to filter elements in a list. We also give support for search operators, which we will see in more details in the section [Search Data](#search-data).
 
 ## 3. Search
 
@@ -488,4 +486,4 @@ Launchpad.url('http://liferay.io/app/service/places')
    .on('fail', handleFailure);
 ```
 
-Now every time the storage detects changes that affects the query you're watching, you will receive a `changes` notification with the response body you'd receive if you had done an HTTP GET instead. Furthermore, every time this change leads to an HTTP error response, you'll receive the error object in a `fail` notification on the client! For more information about the `RealTime` object we return on `watch` calls, read the section [Create Realtime Service](http://liferay.io/learn/custom-apis.html#create-realtime-service).
+Now every time the storage detects changes that affects the query you're watching, you will receive a `changes` notification with the response body you'd receive if you had done an HTTP GET instead. Furthermore, every time this change leads to an HTTP error response, you'll receive the error object in a `fail` notification on the client.
