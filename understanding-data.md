@@ -483,7 +483,7 @@ Our result is the following matches:
 
 Now we can plug a map to our app, and let users see and filter places, with just a few lines of code.
 
-## Watch
+## 4. Watch
 
 Well, we presented a lot of features for data filtering and search. You may be wondering where the realtime aspect is in all of this. Well, it's throughout the features we just presented to you. To access our data in realtime, all we need to do is change the Launchpad API method we use to the `watch` method:
 
