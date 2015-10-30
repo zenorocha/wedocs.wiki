@@ -50,6 +50,21 @@ The example above will match any request with two numbers after `sum`. For insta
 
 ## 3. Parameters
 
+This can be used to describe any parameter a request may receive. Parameters are loaded from:
+
++ URL Query
++ Form URL Encoded
++ Multipart Form
++ JSON Body
+
+The supported *Type* values are the JSON types: string, number, boolean, array and object.
+
+The *Required* flag indicates the parameter must be present in the request.
+
+The *Value* field defines a value that will be injected in the received request (note that this is not a _default_ value. This value will always be injected, and will be accumulated to existing values in the request). If a request fails to comply to any of these specifications, a `400 Bad Request` will be returned with all errors for all parameters.
+
+The *Validator* is a JavaScript expression that will be executed if a value is passed for this parameter. Note that the validator must return `true` for the request to be accepted.
+
 ## 4. Body
 
 The body is a descriptor, similar to a parameter descriptor, with the exception of the `value` field, which can be used to describe and validate the request body. It can be useful when the body is not a form URL encoded, multipart form, or a JSON object, making it impossible to validate it with the `parameters` field. One example is to validate body data in a API, using the following validator:
@@ -86,13 +101,21 @@ function handler(request) {
 
 ## 6. Authentication
 
-The `auth` is an object that describes all criteria an authenticated user needs to meet in order to access this path. If the authorization of the request fails, the service may redirect the request to a registered login page (see [Authentication Configuration](http://liferay.io/learn/authentication.html#authentication-configuration) to know how to setup a login page for your app), or respond with `404 Not Found` to avoid giving the unauthorized user any information about your service.
+The validator field enables you to describe any JavaScript expression to authorize the request. You can read more about it in the [*Validator* section]().
 
-The `permissions` field list all permissions a user must have to be authorized. The permissions can be configured from the user permissions, or from any role that has this permission (see [Authentication Configuration](http://liferay.io/learn/authentication.html#authentication-configuration) to know how to define the roles' permissions for your app).
+## 7. Validator
 
-The `roles` field list all roles a user must have to be authorized. Note that even if the user has all permissions that defined a role in your app, he will not be granted access to this API if he doesn't have the role itself. For example, if you configure your app so the role `admin` has permissions `["read", "write"]`, a user will not be able to access your API without the role `admin`, even if he has both permissions separately.
+The validator script will be executed in an environment where several request and server data will be available. In this environment, there are several global variables available to you that can be used to validate the request parameter, body, or even to authorize the request. 
 
-The `validator` field enables you to describe any JavaScript expression to authorize the request. You can access any request data available in the scripting environment (see more about this below with API parameters).
+The global variables are:
+
++ `$auth`: the authenticated user of this request. If the request was not authenticated, it will be `null`.
++ `$config`: the raw JSON data stored in the service's `config.json` file.
++ `$session`: all stored session data. If the request had no session cookie, it will be an empty map for the new session created for this request.
++ `$params`: the request params as they were loaded from url query and request body. All query and form parameters will be strings here.
++ `$values`: the parsed request params, as they are used for parameter validation. All query and form parameters will be parsed to JSON values.
++ `$body`: the parsed request body.
++ `$data`: the data view for this request, if a data path is mounted in the API path, and the request path represents a key to access any data resource (collection, document or inner field from a document). It will be `null` otherwise.
 
 ## 7. What's Next?
 
