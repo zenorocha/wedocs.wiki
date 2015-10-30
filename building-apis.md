@@ -71,7 +71,7 @@ function handler() {
 ```
 
 ```js
-function handler(response) {
+function handler(request, response) {
    response.end('Hello!'); // Asynchronous
 }
 ```
@@ -80,8 +80,7 @@ Imagine the handlers as route interceptors. When you have a path with a handler,
 
 ```js
 function handler(request) {
-  // Call the next matching route.
-  request.next();
+  request.next(); // Call the next matching route
 }
 ```
 
