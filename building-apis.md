@@ -123,13 +123,13 @@ Some common validators are:
 
 1) Authenticated users only
 
-```
+```js
 $auth !== null
 ```
 
 2) Mixed with dynamic values
 
-```
+```js
 $auth.id === $params.id
 ```
 
