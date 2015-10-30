@@ -70,7 +70,7 @@ The *Validator* is a JavaScript expression that will be executed if a value is p
 The body is a descriptor, similar to a parameter descriptor, with the exception of the *Value* field, which can be used to describe and validate the request body. It can be useful when the body is not a form URL encoded, multipart form, or a JSON object, making it impossible to validate it with the `parameters` field. One example is to validate body data in a API, using the following validator:
 
 ```
-$body.startsWith($config.bodyPrefix)
+$body.startsWith("foo")
 ```
 
 You can read more about it in the [Validator section](#7-validator).
