@@ -6,21 +6,16 @@ Read and write operations are translated into a RESTful API. The Launchpad clien
 
 ## 1. Write
 
-Writing new data is as simple as posting in a URL. The following example post data for a movie:
+Writing new data is as simple as sending a JSON.
 
-```bash
-curl -X "POST" "http://liferay.io/app/service/movies" \
-     --data-urlencode "title=Star+Wars" \
-     --data-urlencode "year=1977" \
-     --data-urlencode "rating=8.7"
-```
-
-Or, if you prefer, with a JSON object:
-
-```bash
-curl -X "POST" "http://liferay.io/app/service/movies" \
-     --header "Content-Type: application/json" \
-     --data "{\"title\":\"Star Wars\",\"year\":1977,\"rating\":8.7}"
+```js
+Launchpad
+  .url('http://liferay.io/app/service/movies')
+  .post({
+    "title": "Star Wars IV",
+    "year": 1977,
+    "rating": 8.7
+  });
 ```
 
 This operation will return the newly created document, with the following generated ID:
@@ -34,7 +29,7 @@ This operation will return the newly created document, with the following genera
 }
 ```
 
-The URL we just created stored a new document in our `app`'s `service`, inside the _collection_ `movies`. More information on how to setup this datastore URL can be seen in the section [Custom APIs](http://liferay.io/learn/custom-apis.html). For now, we only need to know that within the path where the data is mounted, the URL will be interpreted as a key that points to a stored resource like the one below:
+The URL we just created stored a new document in our `app`'s `service`, inside the _collection_ `movies`. More information on how to setup this datastore URL can be seen in the section [Custom APIs](http://liferay.io/docs/building-apis.html). For now, we only need to know that within the path where the data is mounted, the URL will be interpreted as a key that points to a stored resource like the one below:
 
 ```json
 /collection_name/document_id/document_property/document_inner_property
@@ -89,11 +84,11 @@ For a detailed description of write operations, such as how to push and delete e
 
 ## 2. Read
 
-Reading data from our storage is also as simple as getting a URL resource:
+Reading data from our storage takes only 3 lines of code.
 
-```bash
-curl -X "GET" "http://liferay.io/app/service/movies/star_wars_v"
-```
+Launchpad
+  .url('http://liferay.io/app/service/movies/star_wars_v')
+  .get();
 
 The result is the document as a JSON:
 
@@ -108,9 +103,9 @@ The result is the document as a JSON:
 
 We can also get any field value using the full path:
 
-```bash
-curl -X "GET" "http://liferay.io/app/service/movies/star_wars_v/title"
-```
+Launchpad
+  .url('http://liferay.io/app/service/movies/star_wars_v/title')
+  .get();
 
 The full path returns the raw content in the response body:
 
@@ -196,10 +191,9 @@ Notice that filtering by the year we only get episodes I, II, III and VII. Apply
 
 We support all basic SQL-like operators (`=`, `!=`, `>`, `>=`, `<`, `<=`, `~`), as well as `any` and `none` to filter elements in a list. We also give support for search operators, which we will see in more details in the section [Search Data](#search-data). For a full list of supported filters and query parameters, see [Data Operations](http://liferay.io/learn/data-operations.html).
 
-
 ## 3. Search
 
-Well, we did some great stuff with basic http methods, like create, update, and delete JSON documents. We also learned how to retrieve documents with filter, sort, and pagination. What if we need to do more powerful queries with our documents? Well, in Launchpad you can do a text search, handle user misspellings, show the number of documents by category with your data, and much more.
+Well, we did some great stuff with basic HTTP methods, like create, update, and delete JSON documents. We also learned how to retrieve documents with filter, sort, and pagination. What if we need to do more powerful queries with our documents? Well, in Launchpad you can do a text search, handle user misspellings, show the number of documents by category with your data, and much more.
 
 First take a look at the text search. Its a simple, yet very powerful way to filter our results by a text query. Using the movie database we created before, let's search for a Star Wars movie by the episode title, like `"Revenge of the Sith"`. We are not interested if the letter is in upper or lower case, since we are using English connectors like `"of"` and `"the"`. We want something flexible enough it will also work for texts like "The revenge of the Sith", or "Sith's revenge". Our `match` operator is just what we need to run the search.
 
@@ -236,7 +230,7 @@ Any search in the previous example results in the following match:
 [{"id":"star_wars_vii","title":"Star Wars: Episode VII - The Force Awakens","year":2015}]
 ```
 
-What we did with `*` can also be done with the `prefix` operator `Filter.prefix('title', 'awake')`. The fuzziness we added to `wakens` using `~`, can also be done explicitly with the `fuzzy` operator `Filter.fuzzy('title', 'wakens')`. For more text search operators, see [Data Operations](http://liferay.io/learn/data-operations.html).
+What we did with `*` can also be done with the `prefix` operator `Filter.prefix('title', 'awake')`. The fuzziness we added to `wakens` using `~`, can also be done explicitly with the `fuzzy` operator `Filter.fuzzy('title', 'wakens')`.
 
 So far we are still just filtering data with filters. We can do so much more than that! If we use query search instead of filter to send those filters to the server, we can also get information about how relevant a document is to a given search, and order our results by this criteria. Let us introduce this with a new filter that allows us to query movies with a title similar to a given text:
 
@@ -376,8 +370,6 @@ Cool, right? Simply run another query for the newest movies, and then you'll hav
   }
 }
 ```
-
-To see all aggregation operations we offer, check out [Data Operations](http://liferay.io/learn/data-operations.html).
 
 The last search feature we will cover here needs a little setup before we put our documents in the datastore, but it's not as complicated as it sounds. First, let's cover some basics on the datatypes we support. As we said before, we offer a JSON storage, thus we support all JSON types, with the restriction that arrays must be of elements of the same type. Once we put a new document in a collection, we can automatically derive the datatype of the fields added, and bind the fields to that datatype. So, if we try to run the following request:
 
