@@ -119,6 +119,20 @@ The global variables are:
 + `$body`: the parsed request body.
 + `$data`: the data view for this request, if a data path is mounted in the API path, and the request path represents a key to access any data resource (collection, document or inner field from a document). It will be `null` otherwise.
 
+Some common validators are:
+
+1) Authenticated users only
+
+```
+$auth !== null
+```
+
+2) Mixed with dynamic values
+
+```
+$auth.id === $params.id
+```
+
 > Note that the validator must return `true` for the request to be accepted.
 
 ## 7. What's Next?
