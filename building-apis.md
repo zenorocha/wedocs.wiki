@@ -137,4 +137,4 @@ $auth.id === $params.id
 
 ## 7. What's Next?
 
-* Read the ["Understanding Data"](http://liferay.io/docs/understand-data.html) guide
+* Read the ["Understanding Data"](http://liferay.io/docs/understanding-data.html) guide
