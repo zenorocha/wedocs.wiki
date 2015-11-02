@@ -106,9 +106,11 @@ The result is the document as a JSON:
 
 We can also get any field value using the full path:
 
+```js
 Launchpad
   .url('http://liferay.io/app/service/movies/star_wars_v/title')
   .get();
+```
 
 The full path returns the raw content in the response body:
 
