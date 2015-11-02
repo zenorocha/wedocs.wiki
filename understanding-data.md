@@ -194,7 +194,7 @@ Notice that filtering by the year we only get episodes I, II, III and VII. Apply
 ]
 ```
 
-We support all basic SQL-like operators (`=`, `!=`, `>`, `>=`, `<`, `<=`, `~`), as well as `any` and `none` to filter elements in a list. We also give support for search operators, which we will see in more details in the section [Search Data](#search-data).
+We support all basic SQL-like operators (`=`, `!=`, `>`, `>=`, `<`, `<=`, `~`), as well as `any` and `none` to filter elements in a list. We also give support for search operators, which we will see in more details in the section [Search Data](#3-search).
 
 ## 3. Search
 
