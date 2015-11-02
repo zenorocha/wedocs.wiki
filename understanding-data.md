@@ -378,17 +378,18 @@ Cool, right? Simply run another query for the newest movies, and then you'll hav
 
 The last search feature we will cover here needs a little setup before we put our documents in the datastore, but it's not as complicated as it sounds. First, let's cover some basics on the datatypes we support. As we said before, we offer a JSON storage, thus we support all JSON types, with the restriction that arrays must be of elements of the same type. Once we put a new document in a collection, we can automatically derive the datatype of the fields added, and bind the fields to that datatype. So, if we try to run the following request:
 
-```bash
-curl -X "PUT" "http://liferay.io/app/service/places/my_place/foo" \
-     --data "bar"
+```js
+Launchpad
+  .url('http://liferay.io/app/service/places/my_place/foo')
+  .put("bar");
 ```
 
 And then run the following request afterwards:
 
-```bash
-curl -X "PUT" "http://liferay.io/app/service/places/my_place/foo" \
-     --header "Content-Type: application/json" \
-     --data "{\"key\":\"value\"}"
+```js
+Launchpad
+  .url('http://liferay.io/app/service/places/my_place/foo')
+  .put({ someObject: true });
 ```
 
 We will receive an error:
@@ -406,7 +407,18 @@ We will receive an error:
 }
 ```
 
-The error was triggered because we could not convert the given data to the datatype bounded to that field. Of course, we can do simple conversions, for instance between numbers and strings, but whenever we fail, we will inform you something is wrong. To access those datatypes, request the root of your service data with a `curl -X "GET" "http://liferay.io/app/service"`, and you'll receive something like the following result:
+The error was triggered because we could not convert the given data to the datatype bounded to that field. Of course, we can do simple conversions, for instance between numbers and strings, but whenever we fail, we will inform you something is wrong.
+
+To access those datatypes, request the root of your service data with a "GET", and you'll receive something like the following result:
+
+```js
+Launchpad
+  .url('http://liferay.io/app/service')
+  .get()
+  .then(function(response) {
+    console.log( response.body() );
+  });
+```
 
 ```json
 [
@@ -431,6 +443,16 @@ If we want to inform the server of the datatype of a collection field before it 
 curl -X "PATCH" "http://liferay.io/app/service" \
      --header "Content-Type: application/json" \
      --data "{\"places\":{\"location\":\"geo_point\"}}"
+```
+
+```js
+Launchpad
+  .url('http://liferay.io/app/service')
+  .post({
+     "places": {
+       "location": "geo_point"
+     }
+  });
 ```
 
 We can never update a already mapped field, but we can map new fields in an existing collection, as we did in the request above. When we manually map our collection, we can use some extra datatypes that are not mapped dynamically: `date`, `geo_point`, and `geo_shape`. We will focus on `geo_point` for this next feature.
