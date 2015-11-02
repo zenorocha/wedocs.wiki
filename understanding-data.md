@@ -15,6 +15,9 @@ Launchpad
     "title": "Star Wars IV",
     "year": 1977,
     "rating": 8.7
+  })
+  .then(function() {
+    console.log('Data saved');
   });
 ```
 
@@ -52,7 +55,7 @@ Launchpad.url('http://liferay.io/app/service/movies')
    .patch();
 ```
 
-The response is the modified document:
+Note in the example above the data was sent as request form attributes. The response is the modified document:
 
 ```js
 {
