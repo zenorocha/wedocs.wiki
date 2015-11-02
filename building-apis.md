@@ -18,7 +18,7 @@ An *Endpoint* is the path used to access your API. There are many different comb
 
 1) By using the wildcard symbol `*`, you can match any request:
 
-```
+```text
 /*
 ```
 
@@ -26,7 +26,7 @@ The example above will match paths like `/abc`, `/abc/def`, and so on.
 
 2) An endpoint can also be mounted as a RESTful database. To enable data in your path, make sure the *Data* switcher is turned on. In order to properly represent a data path, we need to know which collection the path references.
 
-```
+```text
 /collectionName/*
 ```
 
