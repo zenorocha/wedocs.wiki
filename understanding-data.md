@@ -439,12 +439,6 @@ Launchpad
 
 If we want to inform the server of the datatype of a collection field before it receives its first document, we can POST/PATCH the data root with the mapping information:
 
-```bash
-curl -X "PATCH" "http://liferay.io/app/service" \
-     --header "Content-Type: application/json" \
-     --data "{\"places\":{\"location\":\"geo_point\"}}"
-```
-
 ```js
 Launchpad
   .url('http://liferay.io/app/service')
