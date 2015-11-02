@@ -87,9 +87,11 @@ Launchpad.url('http://liferay.io/app/service/movies').delete();
 
 Reading data from our storage takes only 3 lines of code.
 
+```js
 Launchpad
   .url('http://liferay.io/app/service/movies/star_wars_v')
   .get();
+```
 
 The result is the document as a JSON:
 
