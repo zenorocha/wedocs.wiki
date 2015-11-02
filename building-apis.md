@@ -34,14 +34,14 @@ To access a collection resource, you can specify the resource ID on the URL: `/c
 
 3) You can create URLs with parameters to match the request URL:
 
-```
+```text
 /sum/:first/:second
 ```
 
 4) The endpoint configuration also supports regular expressions:
 
-```
-/sum/:first(\\d+)/:second(\\d+)
+```text
+/sum/:first(\d+)/:second(\d+)
 ```
 
 The example above will match any request with two numbers after `sum`. For instance it will match `/sum/123/456`, but not requests like `/sum/text` or `/sum/123/word`. The regular expression patterns allow you to filter the URLs, and name the extracted URL segment for future reference. 
