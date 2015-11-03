@@ -67,13 +67,15 @@ Note in the example above the data was sent as request form attributes. The resp
 }
 ```
 
-To create a document with a custom ID, or override an existing one, we can use the PUT method at the document level:
+To create a document with a custom ID, or override an existing one, we can use the PUT method at the document level. The following example creates a new entry with the custom ID `star_wars_v`:
 
 ```js
 Launchpad.url('http://liferay.io/app/service/movies')
    .path('star_wars_v')
    .put({title:'Star Wars: Episode V - The Empire Strikes Back',year:1980,rating:8.8});
 ```
+
+To override an existing entry you would just specify the existing ID.
 
 To delete a field, document, or the entire collection, we just use the DELETE method:
 
@@ -354,7 +356,7 @@ The `count` we added to the query informed the server we are not interested in t
 }
 ```
 
-Cool, right? Simply run another query for the newest movies, and then you'll have the data you need to compare them. There are some additional operators that you might find useful: `min`, `max`, `sum`, `histogram`, and even a generic `stats` that returns several statistics over the field. Take a look at the example below to see how to configure the operators:
+Cool, right? Simply run another query for the newest movies, and then you'll have the data you need to compare them. There are some additional operators that you might find useful: `min`, `max`, `sum`, `histogram`, and even a generic `stats` that returns several statistics over the field. Take a look at the example below to see results using the additional operators:
 
 ```json
 {
