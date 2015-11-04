@@ -32,13 +32,13 @@ This operation will return the newly created document, with the following genera
 }
 ```
 
-The URL we just created stored a new document in our `app`'s `service`, inside the _collection_ `movies`. More information on how to setup this datastore URL can be seen in the section [Custom APIs](http://liferay.io/docs/building-apis.html). For now, we only need to know that within the path where the data is mounted, the URL will be interpreted as a key that points to a stored resource like the one below:
+The URL we just created stored a new document in our `app`'s `service`, inside the _collection_ `movies`. More information on how to setup this datastore URL can be seen in the section [Building APIs](http://liferay.io/docs/building-apis.html). For now, we only need to know that within the path where the data is mounted, the URL will be interpreted as a key that points to a stored resource like the one below:
 
 ```json
-/collection_name/document_id/document_property/document_inner_property
+/collectionName/documentId/documentProperty/documentInnerProperty
 ```
 
-For example, to reference the newly created _Star Wars_ rating, we can use the relative path:
+For example, to reference the newly created _Star Wars_ rating, we can use the path:
 
 ```json
 /movies/115992383516607958/rating
@@ -71,8 +71,15 @@ To create a document with a custom ID, or override an existing one, we can use t
 
 ```js
 Launchpad.url('http://liferay.io/app/service/movies')
-   .path('star_wars_v')
-   .put({title:'Star Wars: Episode V - The Empire Strikes Back',year:1980,rating:8.8});
+  .path('star_wars_v')
+  .put({
+    "title":"Star Wars: Episode V - The Empire Strikes Back",
+    "year":1980,
+    "rating":8.8
+  })
+  .then(function() {
+    console.log('Data saved');
+  });
 ```
 
 To override an existing entry you would just specify the existing ID.
@@ -95,7 +102,7 @@ Launchpad
   .get();
 ```
 
-The result is the document as a JSON:
+The response body is the stored JSON document:
 
 ```json
 {
@@ -206,7 +213,7 @@ First take a look at the text search. Its a simple, yet very powerful way to fil
 
 ```js
 Launchpad.url('http://liferay.io/app/service/movies')
-   .get(Filter.match('title', "Sith's revenge"));
+  .get(Filter.match('title', "Sith's revenge"));
 ```
 
 The result of the `match` operator query is the following entry:
@@ -220,15 +227,15 @@ We can also use simple text operators in our match:
 ```js
 // we can run this
 Launchpad.url('http://liferay.io/app/service/movies')
-   .get(Filter.match('title', '(jedi | force) -return'));
+  .get(Filter.match('title', '(jedi | force) -return'));
 
 // or this
 Launchpad.url('http://liferay.io/app/service/movies')
-   .get(Filter.match('title', 'awake*'));
+  .get(Filter.match('title', 'awake*'));
 
 // or even this
 Launchpad.url('http://liferay.io/app/service/movies')
-   .get(Filter.match('title', 'wakens~'));
+  .get(Filter.match('title', 'wakens~'));
 ```
 
 Any search in the previous example results in the following match:
@@ -243,8 +250,8 @@ So far we are still just filtering data with filters. We can do so much more tha
 
 ```js
 Launchpad.url('http://liferay.io/app/service/movies')
-   .search(Filter.similar('title', 'The attack an awaken Jedi uses to strike a Sith is pure force!'))
-   .get();
+  .search(Filter.similar('title', 'The attack an awaken Jedi uses to strike a Sith is pure force!'))
+  .get();
 ```
 
 We receive not only the documents that match the filter, but also search metadata:
@@ -291,9 +298,9 @@ Want more? Well, let's make things even easier for the user! Adding one entry to
 
 ```js
 Launchpad.url('http://liferay.io/app/service/movies')
-   .search(Filter.similar('title', 'The attack an awakened Jedi uses to strike a Sith is pure force!'))
-   .highlight('title')
-   .get();
+  .search(Filter.similar('title', 'The attack an awakened Jedi uses to strike a Sith is pure force!'))
+  .highlight('title')
+  .get();
 ```
 
 As you can see in the code below, our keywords are highlighted in the results:
@@ -411,7 +418,7 @@ We will receive an error:
 
 The error was triggered because we could not convert the given data to the datatype bounded to that field. Of course, we can do simple conversions, for instance between numbers and strings, but whenever we fail, we will inform you something is wrong.
 
-To access those datatypes, request the root of your service data with a "GET", and you'll receive something like the following result:
+To access those datatypes, request the root of your service with a "GET", and you'll receive something like the following result:
 
 ```js
 Launchpad
@@ -439,6 +446,8 @@ Launchpad
 ]
 ```
 
+> Notice to be able to read and write your `service`'s root path you need to map it with an *API endpoint* with data flag active.
+
 If we want to inform the server of the datatype of a collection field before it receives its first document, we can POST/PATCH the data root with the mapping information:
 
 ```js
@@ -451,7 +460,7 @@ Launchpad
   });
 ```
 
-We can never update a already mapped field, but we can map new fields in an existing collection, as we did in the request above. When we manually map our collection, we can use some extra datatypes that are not mapped dynamically: `date`, `geo_point`, and `geo_shape`. We will focus on `geo_point` for this next feature.
+We can never update an already mapped field, but we can map new fields in an existing collection, as we did in the request above. When we manually map our collection, we can use some extra datatypes that are not mapped dynamically: `date`, `geo_point`, and `geo_shape`. We will focus on `geo_point` for this next feature.
 
 So, we mapped a field called `location`, in the collection `places`, as representing a geolocation point. This means we can operate, filter, and aggregate the places we put in that collection, using geo filters over this field! Let's try something simple: find cinemas close to [London's Waterloo Station](https://www.google.com.br/maps/place/Waterloo+Station/@51.5031653,-0.1123051,17z/data=!3m1!4b1!4m2!3m1!1s0x487604b9c09f521d:0x1d0598197b5003ba?hl=en). To run the search criteria, we'll use the following code:
 

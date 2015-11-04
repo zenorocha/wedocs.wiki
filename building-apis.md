@@ -30,7 +30,7 @@ The example above will match paths like `/abc`, `/abc/def`, and so on.
 /collectionName/*
 ```
 
-To access a collection resource, you can specify the resource ID on the URL: `/collectionName/:id`.
+To access a resource from a collection, you can specify the resource ID on the request URL: `/collectionName/id`.
 
 3) You can create URLs with parameters to match the request URL:
 
@@ -61,7 +61,7 @@ The supported *Type* values are the JSON types: string, number, boolean, array a
 
 The *Required* flag indicates the parameter must be present in the request.
 
-The *Value* field defines a value that will be injected in the received request (note that this is not a _default_ value. This value will always be injected, and will be accumulated to existing values in the request). If a request fails to comply to any of these specifications, a `400 Bad Request` will be returned with all errors for all parameters.
+The *Value* field defines a value that will be injected in the received request (note that this is not a _default_ value. This value will always be injected, and will be accumulated to existing values in the request). If a request fails to comply to any of these specifications, a `400 Bad Request` will be returned with errors for all parameters.
 
 The *Validator* is a JavaScript expression that will be executed if a value is passed for this parameter. You can read more about it in the [Validator section](#7-validator).
 
@@ -116,7 +116,7 @@ The global variables are:
 + `$session`: all stored session data. If the request had no session cookie, it will be an empty map for the new session created for this request.
 + `$params`: the request params as they were loaded from url query and request body. All query and form parameters will be strings here.
 + `$values`: the parsed request params, as they are used for parameter validation. All query and form parameters will be parsed to JSON values.
-+ `$body`: the parsed request body.
++ `$body`: the parsed request body, according to the request `Content-Type`.
 + `$data`: the data view for this request, if a data path is mounted in the API path, and the request path represents a key to access any data resource (collection, document or inner field from a document). It will be `null` otherwise.
 
 Some common validators are:
@@ -131,6 +131,12 @@ $auth !== null
 
 ```js
 $auth.id === $params.id
+```
+
+3) Validate new data value agains old one
+
+```js
+$body.timestamp > $data.timestamp
 ```
 
 > Note that the validator must return `true` for the request to be accepted.

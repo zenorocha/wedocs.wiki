@@ -18,7 +18,7 @@ At this moment, Launchpad is only available to a restricted group of developers,
 
 5. Also check that *GET* and *POST* are selected in the *Method* section. These methods allow you to read and write on this URL.
 
-5. In the *Endpoint* field, type `/items/*`. The `*` symbol indicates that any kind of data can be sent.
+5. In the *Endpoint* field, type `/items/*`. The `*` symbol indicates that any request starting with `items` will match this endpoint.
 
 ## 3. Connect to your API
 
@@ -54,9 +54,11 @@ Launchpad
   });
 ```
 
-Calling `body()` on the returned callback will give you access to a JSON object.
+Calling `body()` on the returned response will give you access to a JSON object.
+
+You can also try this out on the *API explorer* tab of your service.
 
 ## 5. What's Next?
 
-* Read the ["Building APIs"](http://liferay.io/docs/building-apis.html) guide
-* Read the ["Understanding Data"](http://liferay.io/docs/understand-data.html) guide
+* Learn how to ["Building APIs"](http://liferay.io/docs/building-apis.html)
+* Read the ["Understanding Data"](http://liferay.io/docs/understanding-data.html) guide
