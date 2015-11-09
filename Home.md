@@ -1,1 +1,1 @@
-Nothing to see here. Click on the sidebar.
+> Moved to [launchpad-project/docs](https://github.com/launchpad-project/docs)
